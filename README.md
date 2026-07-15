@@ -1,6 +1,7 @@
 # CPidra
 
 A browser-based IDE for competitive programming.
+![CPidra Screenshot](assets/screenshot.png)
 
 ## Features
 
