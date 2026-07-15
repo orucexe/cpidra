@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local tool binaries (e.g. clang-format for the format API)
+bin/clang-format
+bin/clang-format.exe
+
+# Playwright browsers (project-local install)
+.playwright
+
+# AI tool directories
+.mimocode
+.claude
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vite
+
+# Environment files (may contain secrets)
+.env
+.env.local
+.env.production
+
+# Build output
+dist
+
+# Local binaries
+bin/
+
+# Playwright browsers
+.playwright/

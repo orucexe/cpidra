@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ui-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --logo-font: "Audiowide", cursive;
+  --mono-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Deep purple-green dark theme with glassmorphism */
+  --bg: #0a0612;
+  --panel: rgba(16, 10, 26, 0.85);
+  --panel-2: rgba(21, 16, 32, 0.9);
+  --panel-3: rgba(13, 8, 21, 0.95);
+  --panel-hover: rgba(26, 21, 37, 0.9);
+  --glass: rgba(26, 21, 40, 0.6);
+  --glass-border: rgba(168, 85, 247, 0.15);
+  --text: #f0e6ff;
+  --muted: rgba(200, 180, 255, 0.65);
+  --faint: rgba(180, 160, 220, 0.4);
+  --border: rgba(140, 100, 200, 0.2);
+  --border-hover: rgba(74, 222, 128, 0.4);
+
+  /* Purple and Green balanced accents */
+  --accent: #a855f7;
+  --accent-glow: rgba(168, 85, 247, 0.5);
+  --accent-2: #4ade80;
+  --accent-2-glow: rgba(74, 222, 128, 0.4);
+  --danger: #f472b6;
+  --danger-glow: rgba(244, 114, 182, 0.4);
+  --success: #4ade80;
+
+  font-family: var(--ui-font);
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.light {
+  /* Light mode - soft purple-tinted with green accents */
+  --bg: linear-gradient(135deg, #f8f6ff 0%, #f0f5ff 50%, #f6fff9 100%);
+  --panel: rgba(255, 255, 255, 0.75);
+  --panel-2: rgba(250, 248, 255, 0.85);
+  --panel-3: rgba(245, 243, 255, 0.9);
+  --panel-hover: rgba(240, 235, 255, 0.9);
+  --glass: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(168, 85, 247, 0.2);
+  --text: #1a0f2e;
+  --muted: rgba(100, 80, 140, 0.75);
+  --faint: rgba(120, 100, 160, 0.5);
+  --border: rgba(168, 85, 247, 0.18);
+  --border-hover: rgba(74, 222, 128, 0.5);
+
+  --accent: #7c3aed;
+  --accent-glow: rgba(124, 58, 237, 0.3);
+  --accent-2: #16a34a;
+  --accent-2-glow: rgba(22, 163, 74, 0.3);
+  --danger: #e11d48;
+  --danger-glow: rgba(225, 29, 72, 0.3);
+  --success: #16a34a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1400px 900px at 5% 0%, rgba(168, 85, 247, 0.18), transparent 55%),
+    radial-gradient(1200px 800px at 95% 0%, rgba(74, 222, 128, 0.12), transparent 50%),
+    radial-gradient(1000px 700px at 50% 100%, rgba(168, 85, 247, 0.12), transparent 50%),
+    radial-gradient(800px 600px at 0% 100%, rgba(74, 222, 128, 0.1), transparent 45%),
+    radial-gradient(600px 500px at 100% 50%, rgba(168, 85, 247, 0.08), transparent 40%);
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(168, 85, 247, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(74, 222, 128, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.color-shift {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    45deg,
+    rgba(168, 85, 247, 0.03) 0%,
+    transparent 30%,
+    rgba(74, 222, 128, 0.03) 50%,
+    transparent 70%,
+    rgba(168, 85, 247, 0.03) 100%
+  );
+  animation: colorShift 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes colorShift {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.light body {
+  background: #faf8ff;
+}
+
+.light body::before {
+  background:
+    radial-gradient(1400px 900px at 5% 0%, rgba(168, 85, 247, 0.08), transparent 55%),
+    radial-gradient(1200px 800px at 95% 0%, rgba(74, 222, 128, 0.06), transparent 50%),
+    radial-gradient(1000px 700px at 50% 100%, rgba(168, 85, 247, 0.06), transparent 50%),
+    radial-gradient(800px 600px at 0% 100%, rgba(74, 222, 128, 0.05), transparent 45%);
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.4);
+}
+
+.light ::selection {
+  background: rgba(168, 85, 247, 0.25);
+}
+
+/* Logo styling - keep as requested */
+.logo-cpidra {
+  font-family: var(--logo-font);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #a855f7 0%, #4ade80 50%, #a855f7 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: logoShimmer 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+}
+
+@keyframes logoShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Glassmorphism card style */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Compact button styling with green accents */
+.btn-compact {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-compact:hover {
+  background: var(--panel-hover);
+  border-color: var(--accent-2);
+  color: var(--text);
+  box-shadow: 0 0 12px var(--accent-2-glow);
+}
+
+.btn-compact:active {
+  transform: scale(0.97);
+}
+
+/* Primary purple accent */
+.btn-accent {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #d8b4fe;
+}
+
+.btn-accent:hover {
+  background: rgba(168, 85, 247, 0.25);
+  border-color: rgba(74, 222, 128, 0.6);
+  box-shadow: 0 0 16px var(--accent-glow), 0 0 8px var(--accent-2-glow);
+}
+
+/* Secondary green accent */
+.btn-success {
+  background: rgba(74, 222, 128, 0.15);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #86efac;
+}
+
+.btn-success:hover {
+  background: rgba(74, 222, 128, 0.25);
+  border-color: rgba(74, 222, 128, 0.6);
+  box-shadow: 0 0 16px var(--accent-2-glow);
+}
+
+.btn-danger {
+  background: rgba(244, 114, 182, 0.15);
+  border-color: rgba(244, 114, 182, 0.4);
+  color: #fbcfe8;
+}
+
+.btn-danger:hover {
+  background: rgba(244, 114, 182, 0.25);
+  border-color: rgba(244, 114, 182, 0.6);
+  box-shadow: 0 0 16px var(--danger-glow);
+}
+
+/* Light mode button overrides */
+.light .btn-compact {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(168, 85, 247, 0.25);
+  color: rgba(100, 80, 140, 0.9);
+}
+
+.light .btn-compact:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #1a0f2e;
+  box-shadow: 0 0 12px var(--accent-2-glow);
+}
+
+.light .btn-accent {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.4);
+  color: #6d28d9;
+}
+
+.light .btn-accent:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(22, 163, 74, 0.5);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25), 0 0 8px rgba(22, 163, 74, 0.2);
+}
+
+.light .btn-danger {
+  background: rgba(225, 29, 72, 0.1);
+  border-color: rgba(225, 29, 72, 0.3);
+  color: #be123c;
+}
+
+.light .btn-danger:hover {
+  background: rgba(225, 29, 72, 0.18);
+  border-color: rgba(225, 29, 72, 0.5);
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.25);
+}
+
+/* Terminal panel transitions */
+.terminal-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Green accent highlights */
+.accent-green {
+  color: var(--accent-2);
+}
+
+.accent-green-border {
+  border-color: var(--accent-2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--panel-3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Panel with glass effect */
+.panel-glass {
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+}
+
+/* Light mode panel adjustments */
+.light .panel-glass {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(168, 85, 247, 0.15);
+}
+
+/* Hover glow effect */
+.hover-glow {
+  transition: all 0.2s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px var(--accent-2-glow);
+  border-color: var(--accent-2);
+}
+
+
+/* Diff highlighter effect - like a marker pen */
+.diff-highlight-red {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 114, 182, 0.28) 0%,
+    rgba(244, 114, 182, 0.38) 50%,
+    rgba(244, 114, 182, 0.28) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 114, 182, 0.15),
+    0 0 8px rgba(244, 114, 182, 0.18);
+  color: #fecdd3;
+  padding: 0 4px;
+  border-radius: 2px;
+  border-left: 2px solid rgba(244, 114, 182, 0.75);
+}
+
+.diff-highlight-green {
+  background: linear-gradient(
+    90deg,
+    rgba(74, 222, 128, 0.22) 0%,
+    rgba(74, 222, 128, 0.32) 50%,
+    rgba(74, 222, 128, 0.22) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(74, 222, 128, 0.15),
+    0 0 8px rgba(74, 222, 128, 0.18);
+  color: #bbf7d0;
+  padding: 0 4px;
+  border-radius: 2px;
+  border-left: 2px solid rgba(74, 222, 128, 0.8);
+}
+
+.light .diff-highlight-red {
+  background: linear-gradient(
+    90deg,
+    rgba(225, 29, 72, 0.15) 0%,
+    rgba(225, 29, 72, 0.22) 50%,
+    rgba(225, 29, 72, 0.15) 100%
+  );
+  color: #9f1239;
+  border-left-color: rgba(225, 29, 72, 0.7);
+}
+
+.light .diff-highlight-green {
+  background: linear-gradient(
+    90deg,
+    rgba(22, 163, 74, 0.13) 0%,
+    rgba(22, 163, 74, 0.20) 50%,
+    rgba(22, 163, 74, 0.13) 100%
+  );
+  color: #166534;
+  border-left-color: rgba(22, 163, 74, 0.7);
+}
+
+/* Codeforces Problem Statement Styles */
+.problem-statement-viewer {
+  font-family: var(--ui-font);
+  color: var(--text);
+  line-height: 1.7;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.problem-statement-viewer .header {
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.problem-statement-viewer .header .title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.problem-statement-viewer .header .time-limit,
+.problem-statement-viewer .header .memory-limit,
+.problem-statement-viewer .header .input-file,
+.problem-statement-viewer .header .output-file {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.problem-statement-viewer .header .property-title {
+  font-weight: 600;
+  display: inline-block;
+  min-width: 100px;
+  color: var(--accent-2);
+}
+
+.problem-statement-viewer p {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.problem-statement-viewer .section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent-2);
+  border-left: 3px solid var(--accent-2);
+  padding-left: 0.75rem;
+}
+
+.problem-statement-viewer pre {
+  background: var(--panel-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: var(--mono-font);
+  font-size: 0.8rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+.problem-statement-viewer code {
+  font-family: var(--mono-font);
+  background: var(--panel-3);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  border: 1px solid var(--border);
+}
+
+.problem-statement-viewer pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.problem-statement-viewer .sample-tests {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.problem-statement-viewer .sample-tests .section-title {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.problem-statement-viewer .sample-test {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background: var(--panel-2);
+}
+
+.problem-statement-viewer .sample-test .input,
+.problem-statement-viewer .sample-test .output {
+  padding: 1rem;
+  background: var(--panel-2);
+}
+
+.problem-statement-viewer .sample-test .input {
+  border-bottom: 1px solid var(--border);
+}
+
+.problem-statement-viewer .sample-test .title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.problem-statement-viewer .sample-test .title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  display: inline-block;
+}
+
+.problem-statement-viewer .sample-test pre {
+  margin: 0;
+  background: var(--panel-3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-family: var(--mono-font);
+  font-size: 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.problem-statement-viewer .tex-graphics {
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  display: block;
+}
+
+.problem-statement-viewer ul, 
+.problem-statement-viewer ol {
+  margin-bottom: 1rem;
+  padding-left: 1.75rem;
+  font-size: 0.85rem;
+}
+
+.problem-statement-viewer ul {
+  list-style-type: disc;
+}
+
+.problem-statement-viewer ol {
+  list-style-type: decimal;
+}
+
+.problem-statement-viewer li {
+  margin-bottom: 0.4rem;
+  line-height: 1.6;
+}
+
+.problem-statement-viewer table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+
+.problem-statement-viewer table th,
+.problem-statement-viewer table td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.problem-statement-viewer table th {
+  background: var(--panel-3);
+  font-weight: 600;
+  color: var(--accent-2);
+}
+
+.problem-statement-viewer table tr:nth-child(even) {
+  background: var(--panel-3);
+}
+
+.problem-statement-viewer a {
+  color: var(--accent-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.problem-statement-viewer a:hover {
+  border-bottom-color: var(--accent-2);
+}
+
+.problem-statement-viewer blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.problem-statement-viewer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.problem-statement-viewer em {
+  color: var(--muted);
+}
+
+.problem-statement-viewer hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* MathJax Styles */
+.problem-statement-viewer .MathJax {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.problem-statement-viewer mjx-container {
+  display: inline-block;
+  margin: 0 0.15em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.problem-statement-viewer mjx-container[display="true"] {
+  display: block !important;
+  text-align: center;
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Overflow handling for all content */
+.problem-statement-viewer * {
+  max-width: 100%;
+}
+
+.problem-statement-viewer img {
+  max-width: 100%;
+  height: auto;
+}
+
+.problem-statement-viewer pre,
+.problem-statement-viewer .sample-test pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Light mode adjustments */
+.light .problem-statement-viewer pre,
+.light .problem-statement-viewer code {
+  background: rgba(240, 235, 255, 0.9);
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.light .problem-statement-viewer .sample-test {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.light .problem-statement-viewer table th {
+  background: rgba(240, 235, 255, 0.9);
+}
+
+.light .problem-statement-viewer table tr:nth-child(even) {
+  background: rgba(240, 235, 255, 0.6);
+}
+
